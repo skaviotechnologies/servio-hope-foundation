@@ -1,4 +1,25 @@
 import type { JSONContent } from "@tiptap/react";
+import { queryOptions } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+const publicPosts = () => supabase.from("posts").select("*").eq("published", true).in("status", ["published", "scheduled"]).lte("published_at", new Date().toISOString());
+export const articleDetailQuery = (slug: string) => queryOptions({
+  queryKey: ["posts", "detail", slug],
+  queryFn: async () => {
+    const { data: article, error } = await publicPosts().eq("slug", slug).maybeSingle();
+    if (error) throw error;
+    if (!article) return null;
+    const picked = article.related_article_ids.length ? await publicPosts().in("id", article.related_article_ids).limit(3) : { data: [], error: null };
+    if (picked.error) throw picked.error;
+    let related = picked.data ?? [];
+    if (related.length < 3) {
+      const more = await publicPosts().eq("category", article.category).neq("id", article.id).order("published_at", { ascending: false }).limit(6);
+      if (more.error) throw more.error;
+      related = [...related, ...(more.data ?? []).filter(p => !related.some(r => r.id === p.id))].slice(0, 3);
+    }
+    return { article, related };
+  },
+  staleTime: 0,
+});
 
 export const ARTICLE_CATEGORIES = ["Foundation News", "Humanitarian Stories", "Education", "Healthcare", "Youth Empowerment", "Community Development", "Events", "Announcements"] as const;
 export type ArticleStatus = "draft" | "published" | "scheduled";

@@ -23,7 +23,7 @@ export function RichTextEditor({ value, onChange }: { value: JSONContent; onChan
     { name: "Bullet list", icon: List, active: state?.bullet, action: () => editor?.chain().focus().toggleBulletList().run() },
     { name: "Numbered list", icon: ListOrdered, active: state?.ordered, action: () => editor?.chain().focus().toggleOrderedList().run() },
     { name: "Quote", icon: Quote, active: state?.quote, action: () => editor?.chain().focus().toggleBlockquote().run() },
-    { name: "Add link", icon: Link2, active: state?.link, action: () => { const url = window.prompt("Link URL", editor?.getAttributes("link").href ?? "https://"); if (url === null) return; if (!url) { editor?.chain().focus().unsetLink().run(); return; } if (!safeArticleUrl(url)) { toast.error("Use an HTTPS, HTTP, email or telephone link."); return; } editor?.chain().focus().extendMarkRange("link").setLink({ href: url }).run(); } },
+    { name: "Add link", icon: Link2, active: state?.link, action: () => { const url = window.prompt("Link URL", editor?.getAttributes("link")["href"] ?? "https://"); if (url === null) return; if (!url) { editor?.chain().focus().unsetLink().run(); return; } if (!safeArticleUrl(url)) { toast.error("Use an HTTPS, HTTP, email or telephone link."); return; } editor?.chain().focus().extendMarkRange("link").setLink({ href: url }).run(); } },
     { name: "Remove link", icon: Unlink, action: () => editor?.chain().focus().unsetLink().run() },
     { name: "Insert image", icon: ImagePlus, action: () => input.current?.click() },
     { name: "Divider", icon: Minus, action: () => editor?.chain().focus().setHorizontalRule().run() },
