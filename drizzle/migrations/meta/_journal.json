@@ -64,6 +64,13 @@
       "when": 1794034190434,
       "tag": "0008_article_publishing",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797078981105,
+      "tag": "0009_events_and_partnerships",
+      "breakpoints": true
     }
   ]
 }
