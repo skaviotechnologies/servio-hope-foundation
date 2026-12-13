@@ -71,6 +71,13 @@
       "when": 1797078981105,
       "tag": "0009_events_and_partnerships",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797139454073,
+      "tag": "0010_validate_event_and_partnership_inputs",
+      "breakpoints": true
     }
   ]
 }

@@ -32,3 +32,11 @@
 - [x] Expand article records, secure scheduled visibility, and rich-text editing.
 - [x] Add publishing workspace, category/tag browsing, featured articles, galleries, sharing and related articles.
 - [x] Verify publishing, scheduling, draft privacy and public read-back; remove temporary records.
+
+# Phase 10: Events management
+- [ ] Build event publishing, Kampala-time scheduling, private registration, attendance and attendee export.
+- [ ] Verify registration limits, dashboard management, public visibility and mobile layout.
+
+# Phase 11: Partnerships
+- [ ] Build editable partnership sections, private inquiries and administrator-approved partner listings.
+- [ ] Verify inquiry management, approval visibility and mobile layout; remove test records.
