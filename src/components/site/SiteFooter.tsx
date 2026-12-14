@@ -36,6 +36,7 @@ export function SiteFooter() {
             {NAV.map((n) => (
               <li key={n.to}><Link to={n.to} className="text-primary-foreground/80 hover:text-gold">{n.label}</Link></li>
             ))}
+            <li><Link to="/partnerships" className="text-primary-foreground/80 hover:text-gold">Partnerships</Link></li>
             <li><Link to="/donate" className="text-primary-foreground/80 hover:text-gold">Donate</Link></li>
           </ul>
         </div>

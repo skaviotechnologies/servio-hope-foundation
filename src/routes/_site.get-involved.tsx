@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { settingsQuery } from "@/lib/site";
 import { PageHero } from "@/components/site/ui";
-import { MessageForm } from "@/components/site/MessageForm";
+import { PartnershipForm } from "@/components/site/PartnershipForm";
 import { VolunteerForm } from "@/components/site/VolunteerForm";
 import youthImg from "@/assets/youth.jpg";
 
@@ -38,7 +38,7 @@ function GetInvolved() {
           </TabsContent>
           <TabsContent value="partner">
             <h2 className="mb-6 text-2xl font-bold text-navy">Partnership enquiry</h2>
-            <MessageForm kind="partner" cta="Send enquiry" messageLabel="Tell us about your organisation and partnership idea" />
+            <PartnershipForm />
           </TabsContent>
         </Tabs>
       </section>

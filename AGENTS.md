@@ -22,3 +22,5 @@
 - Assistance requests are insert-only for the public (RLS forces new/unassigned/no notes); staff read/update, admins alone delete. Why: applicant data must stay private and cases can't be pre-filled by visitors.
 - Articles use Tiptap JSON with an allowlisted React renderer; plain body text remains a compatibility fallback. Why: professional editing without rendering executable stored HTML.
 - Article publication uses status plus a due timestamp enforced in RLS and all public queries; scheduled rows become visible on reads when due. Why: no background job is required and staff sessions cannot leak drafts through public pages.
+- Event dates/times are stored as Kampala-local date+time with deadlines as instants; registration capacity, deadline and start cutoff are enforced by a locking DB trigger. Why: Uganda timezone consistency and no overbooking.
+- Partner listings are admin-only writes with publication gating; partnership inquiries are public insert-only with staff review. Why: only approved partnerships are public and inquiries stay private.
