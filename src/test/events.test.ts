@@ -20,6 +20,9 @@ describe("events in Africa/Kampala", () => {
   it("closes registration for cancelled events", () => {
     expect(registrationState({ ...base, status: "cancelled" }, 0, new Date("2030-01-01")).open).toBe(false);
   });
+  it("closes registration after the Kampala start time", () => {
+    expect(registrationState(base, 0, new Date("2030-05-10T06:01:00Z")).open).toBe(false);
+  });
   it("requires end time after start time", () => {
     expect(eventSchema.safeParse({ title: "x", event_date: "2030-05-10", start_time: "10:00", end_time: "09:00", capacity: null, organizer_email: "" }).success).toBe(false);
   });
