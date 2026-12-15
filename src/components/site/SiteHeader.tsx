@@ -13,6 +13,7 @@ export const NAV = [
   { to: "/campaigns", label: "Campaigns" },
   { to: "/news", label: "News" },
   { to: "/events", label: "Events" },
+  { to: "/partnerships", label: "Partnerships" },
   { to: "/get-involved", label: "Get involved" },
   { to: "/request-assistance", label: "Request help" },
   { to: "/contact", label: "Contact" },
@@ -50,12 +51,12 @@ export function SiteHeader() {
             <span className="truncate text-xs text-emerald">{s?.motto ?? "Serving Humanity. Inspiring Hope."}</span>
           </span>
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 2xl:flex">
           {NAV.map((n) => (
             <Link
               key={n.to}
               to={n.to}
-              className="rounded-full px-3.5 py-2 text-sm font-medium text-ink/80 transition-colors hover:bg-soft hover:text-navy"
+              className="rounded-full px-2 py-2 text-sm font-medium text-ink/80 transition-colors hover:bg-soft hover:text-navy"
               activeProps={{ className: "text-navy bg-soft" }}
             >
               {n.label}
@@ -66,20 +67,22 @@ export function SiteHeader() {
           <Button asChild variant="gold" className="hidden rounded-full px-5 sm:inline-flex">
             <Link to="/donate">Donate</Link>
           </Button>
-          <button
+          <Button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-soft lg:hidden"
+            variant="ghost"
+            size="icon"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-soft 2xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((o) => !o)}
           >
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          </Button>
         </div>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t bg-background lg:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t bg-background 2xl:hidden">
           <div className="container-site flex flex-col py-3">
             {NAV.map((n) => (
               <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 font-medium hover:bg-soft" activeProps={{ className: "text-navy bg-soft" }}>

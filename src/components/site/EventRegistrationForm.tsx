@@ -27,7 +27,7 @@ export function EventRegistrationForm({ event }: { event: Event }) {
     const parsed = registrationSchema.safeParse({ full_name: fd.get("full_name"), email: fd.get("email"), phone: fd.get("phone"), organisation: fd.get("organisation"), notes: fd.get("notes"), consent });
     if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? "Check your details"); return; }
     setError(""); setBusy(true);
-    const { error } = await supabase.from("event_registrations").insert({ ...parsed.data, event_id: event.id, email: parsed.data.email.toLowerCase() });
+    const { error } = await supabase.from("event_registrations").insert({ ...parsed.data, phone: parsed.data.phone ?? "", organisation: parsed.data.organisation ?? "", notes: parsed.data.notes ?? "", event_id: event.id, email: parsed.data.email.toLowerCase() });
     setBusy(false);
     if (error) {
       setError(error.code === "23505" ? "This email is already registered for this event." : error.code === "P0001" ? error.message : "Registration could not be saved. Please try again.");

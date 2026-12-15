@@ -35,8 +35,8 @@
 
 # Phase 10: Events management
 - [x] Build event publishing, Kampala-time scheduling, private registration, attendance and attendee export.
-- [x] Verify registration limits, dashboard management, public visibility and mobile layout.
+- [ ] Verify registration limits, dashboard management, public visibility and mobile layout.
 
 # Phase 11: Partnerships
 - [x] Build editable partnership sections, private inquiries and administrator-approved partner listings.
-- [x] Verify inquiry management, approval visibility and mobile layout; remove test records.
+- [ ] Verify inquiry management, approval visibility and mobile layout; remove test records.

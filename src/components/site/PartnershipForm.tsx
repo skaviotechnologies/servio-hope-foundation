@@ -20,7 +20,7 @@ export function PartnershipForm() {
     const parsed = inquirySchema.safeParse({ organisation: fd.get("organisation"), contact_name: fd.get("contact_name"), email: fd.get("email"), phone: fd.get("phone"), website: fd.get("website"), message: fd.get("message"), partnership_type: type, consent });
     if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? "Check your details"); return; }
     setError(""); setBusy(true);
-    const { error } = await supabase.from("partnership_inquiries").insert(parsed.data);
+    const { error } = await supabase.from("partnership_inquiries").insert({ ...parsed.data, phone: parsed.data.phone ?? "", website: parsed.data.website ?? "" });
     setBusy(false);
     if (error) { setError("Your inquiry could not be sent. Please try again."); return; }
     setSent(true);

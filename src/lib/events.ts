@@ -86,7 +86,8 @@ export function validateDeadline(deadlineIso: string | null, e: Pick<Event, "eve
 }
 
 function csvCell(value: string | number | boolean | null | undefined): string {
-  const s = value == null ? "" : String(value);
+  const raw = value == null ? "" : String(value);
+  const s = /^[=+@\-\t\r]/.test(raw) ? `'${raw}` : raw;
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
